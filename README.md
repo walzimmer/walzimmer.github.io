@@ -1,3 +1,6 @@
-# Personal website
+# walzimmer.github.io
 
-Go to https://walzimmer.github.io/website
+Personal academic homepage of Walter Zimmer: https://walzimmer.github.io
+
+Static site (no build step): `index.html`, `assets/css/style.css`, `images/`, and `cv.pdf`.
+Layout inspired by [AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io).
