@@ -70,6 +70,7 @@ img { max-width: 100%; }
 }
 .profile { display: flex; gap: 1em; align-items: center; }
 @media (min-width: 57.8125em) { .profile { display: block; } }
+.author__avatar { flex: none; }
 .author__avatar img {
   width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: block;
 }
@@ -123,8 +124,44 @@ em.date { color: var(--muted); font-style: italic; display: inline-block; min-wi
 .theme p { margin: 0; }
 
 /* News */
-.news-panel { margin-bottom: 1.4em; }
-.news-list { margin: 0; padding-left: 1.2em; max-height: 17em; overflow-y: auto; padding-right: .4em; }
+.page__content .news-list { margin: 0; padding: .5em 0 .2em 1.6em; }
+
+/* Tabs by year or category */
+.year-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--link); margin-top: .5em; }
+.year-tab {
+  font: bold .9em var(--font); color: var(--text); cursor: pointer;
+  padding: .35em 1em; border: 1px solid #cfd8df; border-bottom: 0; border-radius: 6px 6px 0 0; background: #f5f7f9;
+}
+.year-tab:hover { color: var(--link); background: var(--chip-bg); }
+.year-tab[aria-selected="true"] { background: var(--link); border-color: var(--link); color: #fff; }
+.year-tab .count { font-weight: normal; font-size: .85em; opacity: .8; }
+.year-panel { max-height: 24em; overflow-y: auto; margin-bottom: 1.4em; padding: .2em .8em .2em 0; border: 1px solid #e4e8eb; border-top: 0; }
+.year-panel[hidden] { display: none; }
+
+/* Talks, workshops and service rows */
+.talks-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .7em; }
+.talk-card { border: 1px solid #e4e8eb; border-left: 4px solid var(--link); border-radius: 6px; padding: .6em .8em; background: #fafbfc; }
+.talk-card-title { font-weight: bold; font-size: .95em; line-height: 1.35; margin: .3em 0 .25em; }
+.talk-title { font-weight: bold; }
+.talk-meta { font-size: .85em; color: var(--muted); }
+.talk-badge {
+  display: inline-block; margin-right: .3em; padding: .1em .65em; border-radius: 10px;
+  font-size: .68em; font-weight: bold; letter-spacing: .03em; text-transform: uppercase; vertical-align: 1px;
+  background: #eceff3; color: #3d4652;
+}
+.talk-keynote { background: var(--accent-bg); color: #9a5207; }
+.talk-lecture, .talk-tutorial { background: var(--link); color: #fff; }
+.talk-workshop { background: #e6f0fb; color: #0f5aa6; }
+.talk-seminar { background: #e2f3f0; color: #1f6e63; }
+.talk-oral { background: #f0e9f8; color: #6a3f96; }
+.talk-panel { background: #fbe8ee; color: #9b2f55; }
+.page__content .row-list { list-style: none; margin: 0; padding: .2em 0 .2em .9em; }
+.page__content .row-list li { margin: 0; padding: .5em 0; border-bottom: 1px solid var(--rule); }
+.page__content .row-list li:last-child { border-bottom: 0; }
+.svc-row { display: flex; gap: 1em; align-items: baseline; }
+.svc-year { flex: 0 0 3em; font-weight: bold; }
+.chips { display: flex; flex-wrap: wrap; gap: .4em; }
+.chip { padding: .1em .7em; border-radius: 10px; background: var(--chip-bg); color: var(--link); font-size: .85em; font-weight: bold; }
 .news-list li { margin-bottom: .5em; }
 
 /* Publications */
@@ -185,8 +222,8 @@ ol.pub-list .v { font-style: italic; }
 
 /* Timeline lists (experience / education) */
 .tl { list-style: none; padding-left: 0 !important; }
-.tl li { display: grid; grid-template-columns: 2.1em 1fr; gap: .6em; margin-bottom: .9em; align-items: start; }
-.tl .logo { width: 2.1em; height: 2.1em; display: flex; align-items: center; justify-content: center; }
+.tl li { display: grid; grid-template-columns: 3.6em 1fr; gap: .9em; margin-bottom: .9em; align-items: start; }
+.tl .logo { width: 3.6em; height: 2.3em; display: flex; align-items: center; justify-content: center; }
 .tl .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .tl .logo i { color: var(--muted); font-size: 1.1em; }
 .tl .role { font-weight: bold; }
